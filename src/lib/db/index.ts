@@ -2,14 +2,20 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL environment variable is not set");
+function createDb() {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL environment variable is not set");
+  }
+  const sql = neon(url);
+  return drizzle(sql, { schema });
 }
 
-const sql = neon(process.env.DATABASE_URL);
+/** Lazy-initialized database client — only connects when first accessed at runtime. */
+export function getDb() {
+  return createDb();
+}
 
-export const db = drizzle(sql, { schema });
-
-export type Database = typeof db;
+export type Database = ReturnType<typeof createDb>;
 
 export * from "./schema";
