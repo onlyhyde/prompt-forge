@@ -1,0 +1,418 @@
+[
+  {
+    "id": "zero-shot",
+    "name": "Zero-Shot Prompting",
+    "slug": "zero-shot",
+    "category": "basic",
+    "difficulty": 1,
+    "description": "예시 없이 지시만으로 작업을 수행하는 기본 기법. 모델이 사전 학습한 지식만으로 작업을 처리한다.",
+    "whenToUse": "간단한 분류, 번역, 요약 등 단순하고 명확한 작업. 빠른 프로토타이핑이나 모델의 기본 능력을 테스트할 때.",
+    "examples": [
+      {
+        "title": "감성 분류",
+        "prompt": "다음 리뷰의 감성을 긍정, 부정, 중립 중 하나로 분류하세요.\n\n리뷰: \"배송이 빠르고 제품 품질도 훌륭합니다.\"",
+        "explanation": "예시 없이 직접 작업을 지시하며 모델이 학습된 지식으로 분류를 수행한다."
+      },
+      {
+        "title": "언어 번역",
+        "prompt": "Translate the following Korean sentence to English:\n\n안녕하세요, 오늘 날씨가 좋네요.",
+        "explanation": "번역 작업은 zero-shot으로도 높은 정확도를 보인다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["basic", "classification", "translation", "summarization"]
+  },
+  {
+    "id": "few-shot",
+    "name": "Few-Shot Prompting",
+    "slug": "few-shot",
+    "category": "basic",
+    "difficulty": 2,
+    "description": "소수의 입출력 예시를 제공하여 모델이 패턴을 학습하고 새로운 입력에 적용하도록 하는 기법.",
+    "whenToUse": "특정 형식이나 스타일로 출력이 필요할 때. 도메인 특화 작업이나 일관된 출력 형식이 필요한 경우.",
+    "examples": [
+      {
+        "title": "감성 분류 with 예시",
+        "prompt": "리뷰 감성을 분류하세요.\n\n리뷰: \"최악이에요\" → 부정\n리뷰: \"완벽합니다\" → 긍정\n리뷰: \"그저 그래요\" → 중립\n리뷰: \"정말 만족스러워요\" →",
+        "explanation": "세 가지 예시를 통해 모델이 출력 형식과 분류 기준을 학습한다."
+      },
+      {
+        "title": "JSON 추출",
+        "prompt": "텍스트에서 정보를 추출하여 JSON으로 변환하세요.\n\n입력: \"홍길동, 30세, 서울 거주\"\n출력: {\"name\": \"홍길동\", \"age\": 30, \"city\": \"서울\"}\n\n입력: \"김철수, 25세, 부산 거주\"\n출력:",
+        "explanation": "예시를 통해 원하는 JSON 구조를 명확히 지정한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["basic", "in-context-learning", "classification", "extraction"]
+  },
+  {
+    "id": "chain-of-thought",
+    "name": "Chain-of-Thought (CoT)",
+    "slug": "chain-of-thought",
+    "category": "reasoning",
+    "difficulty": 3,
+    "description": "모델이 최종 답변 전에 단계별 추론 과정을 명시적으로 생성하도록 유도하는 기법. 복잡한 추론 문제의 정확도를 크게 향상시킨다.",
+    "whenToUse": "수학 문제, 논리적 추론, 다단계 문제 해결. 복잡한 분석이나 의사결정이 필요한 작업.",
+    "examples": [
+      {
+        "title": "수학 문제 풀이",
+        "prompt": "단계별로 생각하며 풀어보세요.\n\n문제: 사탕 24개를 6명이 나눠 먹고, 각자 3개씩 더 받았습니다. 총 몇 개의 사탕이 있었나요?\n\n풀이 과정:",
+        "explanation": "'단계별로 생각하며'라는 지시로 CoT 추론을 유도한다."
+      },
+      {
+        "title": "논리 추론",
+        "prompt": "Let's think step by step.\n\nAll mammals are warm-blooded. Whales are mammals. Therefore, are whales warm-blooded?\n\nStep 1:",
+        "explanation": "논리 삼단논법을 단계별 추론으로 검증한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["reasoning", "math", "logic", "step-by-step"]
+  },
+  {
+    "id": "zero-shot-cot",
+    "name": "Zero-Shot Chain-of-Thought",
+    "slug": "zero-shot-cot",
+    "category": "reasoning",
+    "difficulty": 2,
+    "description": "\"Let's think step by step\"과 같은 단순한 트리거 구문을 추가하여 예시 없이 CoT 추론을 유도하는 기법.",
+    "whenToUse": "예시를 제공하기 어렵거나 빠르게 추론 품질을 향상시키고 싶을 때. 중간 복잡도의 추론 작업.",
+    "examples": [
+      {
+        "title": "산수 문제",
+        "prompt": "Q: 철수는 사과 5개를 가지고 있었습니다. 3개를 먹고 친구에게 1개를 줬습니다. 남은 사과는 몇 개인가요?\n\nA: Let's think step by step.",
+        "explanation": "'Let's think step by step' 구문이 자동으로 단계별 추론을 유발한다."
+      },
+      {
+        "title": "의사결정",
+        "prompt": "새 노트북을 구매할지 결정해야 합니다. 예산은 150만원이고 현재 노트북은 4년 됐습니다.\n\n천천히 단계별로 생각해봅시다.",
+        "explanation": "한국어 트리거 구문도 동일하게 CoT를 유발한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["reasoning", "zero-shot", "trigger-phrase"]
+  },
+  {
+    "id": "self-consistency",
+    "name": "Self-Consistency",
+    "slug": "self-consistency",
+    "category": "reasoning",
+    "difficulty": 4,
+    "description": "동일한 문제에 대해 여러 개의 다양한 추론 경로를 생성하고, 다수결로 최종 답을 결정하는 앙상블 기법.",
+    "whenToUse": "높은 정확도가 요구되는 추론 작업. 단일 추론 경로의 오류 가능성을 줄이고 싶을 때. API 비용보다 정확도가 중요한 경우.",
+    "examples": [
+      {
+        "title": "수학 검증",
+        "prompt": "다음 문제를 세 가지 다른 방법으로 풀고, 각 방법의 답이 일치하는지 확인하세요.\n\n문제: 1부터 100까지 합은?\n\n방법 1:\n방법 2:\n방법 3:\n\n최종 답 (다수결):",
+        "explanation": "여러 추론 경로를 명시적으로 요청하여 self-consistency를 수동으로 구현한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["reasoning", "ensemble", "accuracy", "voting"]
+  },
+  {
+    "id": "generated-knowledge",
+    "name": "Generated Knowledge Prompting",
+    "slug": "generated-knowledge",
+    "category": "knowledge",
+    "difficulty": 3,
+    "description": "답변 전에 관련 지식이나 사실을 먼저 생성하도록 유도한 후, 그 지식을 기반으로 최종 답변을 도출하는 2단계 기법.",
+    "whenToUse": "사실 기반 질문, 상식 추론, 전문 지식이 필요한 답변. 모델의 내재 지식을 활성화하고 싶을 때.",
+    "examples": [
+      {
+        "title": "상식 기반 추론",
+        "prompt": "먼저 관련 사실을 나열한 후, 그 사실을 바탕으로 답하세요.\n\n질문: 골프공은 탁구공보다 물에 더 잘 뜨나요?\n\n관련 사실:\n1.\n2.\n3.\n\n최종 답변:",
+        "explanation": "관련 지식을 먼저 생성함으로써 더 정확하고 근거 있는 답변을 유도한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["knowledge", "factual", "two-stage", "reasoning"]
+  },
+  {
+    "id": "tree-of-thoughts",
+    "name": "Tree of Thoughts (ToT)",
+    "slug": "tree-of-thoughts",
+    "category": "reasoning",
+    "difficulty": 5,
+    "description": "여러 추론 경로를 트리 형태로 탐색하고 각 경로를 평가하여 최적의 해결책을 찾는 고급 추론 기법.",
+    "whenToUse": "복잡한 계획, 전략 수립, 창의적 문제 해결. 단일 경로로 해결하기 어려운 다단계 문제.",
+    "examples": [
+      {
+        "title": "전략적 의사결정",
+        "prompt": "다음 문제를 Tree of Thoughts 방식으로 해결하세요.\n\n문제: 스타트업의 첫 마케팅 전략\n\n[경로 1] SNS 마케팅\n  - 평가: 비용 낮음, 도달 범위 제한적\n  - 하위 경로 1-1: 인플루언서 협업\n  - 하위 경로 1-2: 바이럴 콘텐츠\n\n[경로 2] 콘텐츠 마케팅\n  - 평가: 장기적, 전문성 구축\n\n[경로 3] 유료 광고\n  - 평가: 빠른 결과, 높은 비용\n\n최적 경로 선택 및 이유:",
+        "explanation": "여러 전략 경로를 명시적으로 탐색하고 평가하여 최선의 방향을 선택한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["reasoning", "planning", "search", "advanced"]
+  },
+  {
+    "id": "react",
+    "name": "ReAct (Reasoning + Acting)",
+    "slug": "react",
+    "category": "agent",
+    "difficulty": 4,
+    "description": "추론(Thought)과 행동(Action)을 번갈아 수행하며 외부 도구나 환경과 상호작용하는 에이전트 프레임워크.",
+    "whenToUse": "외부 API, 검색, 계산기 등 도구를 사용해야 하는 작업. 동적 정보가 필요한 복잡한 질문.",
+    "examples": [
+      {
+        "title": "검색 기반 답변",
+        "prompt": "다음 형식으로 문제를 해결하세요:\nThought: [현재 상황 분석]\nAction: [수행할 행동]\nObservation: [행동 결과]\n\n질문: 2024년 노벨 물리학상 수상자는 누구인가요?\n\nThought 1: 최신 정보가 필요하므로 검색이 필요하다.\nAction 1: Search[\"2024 Nobel Prize Physics winner\"]\nObservation 1: ...\nThought 2:",
+        "explanation": "Thought-Action-Observation 루프로 도구 사용과 추론을 결합한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["agent", "tool-use", "reasoning", "action"]
+  },
+  {
+    "id": "reflexion",
+    "name": "Reflexion",
+    "slug": "reflexion",
+    "category": "agent",
+    "difficulty": 5,
+    "description": "이전 시도의 결과를 반성하고 언어적 피드백으로 변환하여 다음 시도를 개선하는 자기 반성 기반 학습 기법.",
+    "whenToUse": "반복적 개선이 필요한 코드 생성, 전략 수립. 실패로부터 학습하여 점진적으로 품질을 높여야 할 때.",
+    "examples": [
+      {
+        "title": "코드 개선 루프",
+        "prompt": "다음 코드를 작성하고, 문제점을 반성하고, 개선하세요.\n\n[시도 1]\n코드: 버블 정렬 구현\n결과: 작동하지만 O(n²) 효율\n반성: 더 효율적인 알고리즘이 필요함\n\n[시도 2 - 개선]\n반성 기반 개선 방향: 퀵소트나 머지소트 사용\n새 코드:",
+        "explanation": "각 시도 후 반성을 통해 다음 시도를 구체적으로 개선한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["agent", "self-reflection", "iterative", "improvement"]
+  },
+  {
+    "id": "prompt-chaining",
+    "name": "Prompt Chaining",
+    "slug": "prompt-chaining",
+    "category": "pipeline",
+    "difficulty": 3,
+    "description": "복잡한 작업을 여러 개의 작은 프롬프트로 분해하여 순차적으로 실행하고 이전 출력을 다음 입력으로 연결하는 기법.",
+    "whenToUse": "긴 문서 처리, 다단계 변환, 복잡한 분석. 단일 프롬프트로 처리하기 어려운 긴 워크플로우.",
+    "examples": [
+      {
+        "title": "논문 요약 파이프라인",
+        "prompt": "단계 1 출력을 단계 2의 입력으로 사용하세요.\n\n단계 1: 다음 논문의 핵심 주장 3가지를 추출하세요.\n[논문 내용]\n\n단계 2: 위 핵심 주장을 바탕으로 비전문가를 위한 200자 요약을 작성하세요.\n\n단계 3: 위 요약의 잠재적 한계점이나 반론을 제시하세요.",
+        "explanation": "각 단계의 출력이 다음 단계의 입력이 되어 점진적으로 작업을 완성한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["pipeline", "decomposition", "sequential", "workflow"]
+  },
+  {
+    "id": "rag",
+    "name": "Retrieval-Augmented Generation (RAG)",
+    "slug": "rag",
+    "category": "knowledge",
+    "difficulty": 4,
+    "description": "외부 지식베이스에서 관련 문서를 검색하여 컨텍스트로 제공함으로써 모델의 답변 정확도와 최신성을 향상시키는 기법.",
+    "whenToUse": "최신 정보, 도메인 특화 지식, 긴 문서 기반 QA. 모델의 지식 한계를 넘어서는 전문 질문.",
+    "examples": [
+      {
+        "title": "문서 기반 QA",
+        "prompt": "다음 컨텍스트를 바탕으로 질문에 답하세요. 컨텍스트에 없는 내용은 '해당 정보를 찾을 수 없습니다'라고 하세요.\n\n[컨텍스트]\n{retrieved_documents}\n\n질문: {user_question}\n\n답변:",
+        "explanation": "검색된 문서를 컨텍스트로 제공하여 근거 있는 답변을 생성한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["knowledge", "retrieval", "grounding", "factual"]
+  },
+  {
+    "id": "directional-stimulus",
+    "name": "Directional Stimulus Prompting",
+    "slug": "directional-stimulus",
+    "category": "guidance",
+    "difficulty": 3,
+    "description": "힌트나 핵심 키워드를 제공하여 모델의 출력 방향을 특정 목표나 스타일로 유도하는 기법.",
+    "whenToUse": "창의적 글쓰기, 특정 주제 강조, 의도한 결론으로 유도할 때. 출력의 방향성 제어가 필요한 경우.",
+    "examples": [
+      {
+        "title": "요약 방향 유도",
+        "prompt": "다음 기사를 요약하되, '지속가능성', '혁신', '비용절감' 키워드를 중심으로 요약하세요.\n\n[기사 내용]\n\n키워드 중심 요약:",
+        "explanation": "핵심 키워드를 제공하여 모델의 요약 방향을 특정 관점으로 유도한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["guidance", "keyword", "steering", "creative"]
+  },
+  {
+    "id": "active-prompt",
+    "name": "Active-Prompt",
+    "slug": "active-prompt",
+    "category": "optimization",
+    "difficulty": 4,
+    "description": "모델의 불확실성이 높은 예시를 선택적으로 사람이 어노테이션하여 CoT 예시를 최적화하는 동적 예시 선택 기법.",
+    "whenToUse": "CoT 예시 품질 향상, 어노테이션 비용 최소화. 대규모 데이터셋에서 가장 유익한 예시 선별이 필요할 때.",
+    "examples": [
+      {
+        "title": "불확실성 기반 예시 선택",
+        "prompt": "다음 문제들 중 가장 어렵고 불확실한 것을 먼저 해결하여 추론 과정의 예시로 삼겠습니다.\n\n[문제 풀이 예시 - 어려운 케이스]\n문제: 복잡한 수학 퍼즐\n풀이 과정: [상세 단계별 추론]\n\n[새 문제]\n문제:\n풀이:",
+        "explanation": "불확실성이 높은 어려운 예시를 통해 일반적인 추론 능력을 향상시킨다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["optimization", "example-selection", "annotation", "uncertainty"]
+  },
+  {
+    "id": "ape",
+    "name": "Automatic Prompt Engineer (APE)",
+    "slug": "ape",
+    "category": "optimization",
+    "difficulty": 5,
+    "description": "모델 스스로 최적의 프롬프트를 생성하고 평가하여 자동으로 프롬프트를 최적화하는 메타 프롬프팅 기법.",
+    "whenToUse": "반복적인 프롬프트 최적화, 태스크별 최적 지시문 자동 생성. 프롬프트 엔지니어링 자동화가 필요할 때.",
+    "examples": [
+      {
+        "title": "프롬프트 자동 생성",
+        "prompt": "당신은 프롬프트 엔지니어입니다. 다음 입출력 예시들을 분석하여 이 패턴을 재현하는 최적의 프롬프트 지시문을 생성하세요.\n\n입력 예시들:\n[입력/출력 쌍들]\n\n최적 프롬프트 후보 5개:\n1.\n2.\n3.\n4.\n5.\n\n각 후보 평가 (0-10):\n\n최종 선택 프롬프트:",
+        "explanation": "입출력 패턴으로부터 최적의 지시문을 자동으로 도출한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["optimization", "meta-prompting", "automation", "generation"]
+  },
+  {
+    "id": "meta-prompting",
+    "name": "Meta-Prompting",
+    "slug": "meta-prompting",
+    "category": "advanced",
+    "difficulty": 5,
+    "description": "모델이 문제를 분석하고 스스로 적절한 전문가 역할이나 하위 태스크로 분해하여 오케스트레이션하는 고급 기법.",
+    "whenToUse": "복잡하고 다학제적인 문제, 최적의 접근법이 불분명할 때. 모델의 자율적 문제 해결 능력이 필요한 경우.",
+    "examples": [
+      {
+        "title": "자율 전문가 오케스트레이션",
+        "prompt": "당신은 메타 전문가입니다. 다음 문제를 해결하기 위해 필요한 전문가 역할들을 먼저 정의하고, 각 전문가 관점에서 분석한 후, 종합적 답변을 제시하세요.\n\n문제: AI 스타트업의 6개월 로드맵 수립\n\n필요한 전문가 역할:\n1. [기술 전문가]\n2. [비즈니스 전문가]\n3. [마케팅 전문가]\n\n각 전문가 분석:\n종합 결론:",
+        "explanation": "문제에 맞는 전문가 역할을 자율적으로 설정하고 다각도 분석을 수행한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["advanced", "orchestration", "role-play", "decomposition"]
+  },
+  {
+    "id": "multimodal-cot",
+    "name": "Multimodal Chain-of-Thought",
+    "slug": "multimodal-cot",
+    "category": "multimodal",
+    "difficulty": 4,
+    "description": "이미지, 오디오 등 비텍스트 입력을 텍스트 추론과 결합하여 단계별 멀티모달 추론을 수행하는 기법.",
+    "whenToUse": "이미지 분석, 차트 해석, 시각적 추론이 필요한 작업. 텍스트와 시각 정보를 결합한 복합 분석.",
+    "examples": [
+      {
+        "title": "이미지 기반 추론",
+        "prompt": "[이미지 첨부]\n\n이 차트를 단계별로 분석하세요:\n1단계: 차트 유형과 축 정보 파악\n2단계: 주요 데이터 포인트 식별\n3단계: 트렌드나 패턴 분석\n4단계: 비즈니스적 인사이트 도출\n\n최종 결론:",
+        "explanation": "시각 정보를 텍스트 추론 단계에 통합하여 체계적인 이미지 분석을 수행한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["multimodal", "vision", "reasoning", "image-analysis"]
+  },
+  {
+    "id": "graph-prompting",
+    "name": "Graph Prompting",
+    "slug": "graph-prompting",
+    "category": "advanced",
+    "difficulty": 5,
+    "description": "지식 그래프나 관계 네트워크를 프롬프트에 구조화하여 복잡한 관계 추론과 지식 탐색을 수행하는 기법.",
+    "whenToUse": "복잡한 관계 분석, 지식 그래프 쿼리, 네트워크 기반 추론. 엔티티 간 관계가 중요한 작업.",
+    "examples": [
+      {
+        "title": "관계 그래프 추론",
+        "prompt": "다음 관계 그래프를 분석하여 질문에 답하세요.\n\n[그래프]\n철수 → 친구 → 영희\n영희 → 직장동료 → 민수\n민수 → 형제 → 철수\n\n질문: 철수와 민수의 관계를 모든 경로를 통해 설명하세요.\n\n분석:\n직접 관계: ...\n간접 관계 (영희 경유): ...\n종합 관계 설명:",
+        "explanation": "그래프 구조를 명시적으로 표현하여 관계 추론의 정확도를 높인다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "medium"
+    },
+    "tags": ["advanced", "graph", "knowledge", "relations"]
+  },
+  {
+    "id": "program-aided",
+    "name": "Program-Aided Language Model (PAL)",
+    "slug": "program-aided",
+    "category": "reasoning",
+    "difficulty": 4,
+    "description": "모델이 자연어 추론 대신 프로그램 코드(Python 등)를 생성하여 계산이나 로직을 외부 인터프리터로 처리하는 기법.",
+    "whenToUse": "정확한 수치 계산, 복잡한 알고리즘, 데이터 처리. 모델의 산술 오류를 방지하고 정확한 계산이 필요한 경우.",
+    "examples": [
+      {
+        "title": "Python으로 수학 문제 해결",
+        "prompt": "다음 문제를 Python 코드로 해결하세요. 코드를 작성하고 실행 결과를 예측하세요.\n\n문제: 1부터 1000까지 3 또는 5의 배수의 합은?\n\n```python\n# Solution\ntotal = sum(x for x in range(1, 1001) if x % 3 == 0 or x % 5 == 0)\nprint(total)\n```\n\n예측 결과: 234168\n설명:",
+        "explanation": "계산 로직을 코드로 명시하여 산술 오류 없이 정확한 결과를 도출한다."
+      }
+    ],
+    "modelCompatibility": {
+      "openai": "high",
+      "claude": "high",
+      "gemini": "high"
+    },
+    "tags": ["reasoning", "code", "calculation", "interpreter"]
+  }
+]

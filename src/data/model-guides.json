@@ -1,0 +1,425 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-04-04",
+  "models": [
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "provider": "openai",
+      "slug": "gpt-4o",
+      "description": "OpenAI의 멀티모달 플래그십 모델. 텍스트, 이미지, 오디오를 통합 처리하며 강력한 함수 호출 기능을 제공한다.",
+      "contextWindow": 128000,
+      "maxOutputTokens": 4096,
+      "strengths": [
+        "강력한 Function Calling / Tool Use",
+        "JSON Mode 및 구조화 출력",
+        "멀티모달 (이미지 입력)",
+        "광범위한 플러그인 에코시스템",
+        "코드 생성 및 디버깅",
+        "수학 및 논리 추론"
+      ],
+      "weaknesses": [
+        "긴 컨텍스트에서 중간 정보 손실",
+        "Claude 대비 창의적 글쓰기 다양성",
+        "한국어 세부 뉘앙스 처리"
+      ],
+      "bestPractices": [
+        {
+          "title": "명확한 시스템 역할 정의",
+          "description": "system 메시지에 명확한 역할과 제약사항을 정의하세요. GPT-4o는 시스템 메시지를 강하게 따릅니다.",
+          "example": "You are a senior software engineer specializing in TypeScript and React. Always provide type-safe code with proper error handling."
+        },
+        {
+          "title": "JSON Mode 활용",
+          "description": "구조화된 데이터 추출 시 response_format: { type: 'json_object' }를 사용하여 일관된 JSON 출력을 보장하세요.",
+          "example": "Respond with a JSON object containing: { 'analysis': string, 'score': number, 'suggestions': string[] }"
+        },
+        {
+          "title": "Function Calling 설계",
+          "description": "도구 사용이 필요한 경우 명확한 함수 스키마를 정의하고, 함수 설명을 구체적으로 작성하세요.",
+          "example": "Define tools with precise parameter descriptions and required/optional fields clearly marked."
+        },
+        {
+          "title": "단계별 지시 구조화",
+          "description": "복잡한 작업은 번호 목록이나 단계로 명확히 구조화하세요. GPT-4o는 순차적 지시를 잘 따릅니다.",
+          "example": "Step 1: Analyze the input. Step 2: Identify key entities. Step 3: Format the output as..."
+        },
+        {
+          "title": "Temperature 조정",
+          "description": "사실 기반 작업에는 0.0-0.3, 창의적 작업에는 0.7-1.0을 사용하세요.",
+          "example": "For data extraction: temperature=0.1. For creative writing: temperature=0.8"
+        }
+      ],
+      "optimalParameters": {
+        "temperature": {
+          "factual": 0.1,
+          "balanced": 0.7,
+          "creative": 1.0
+        },
+        "top_p": 1.0,
+        "frequency_penalty": {
+          "default": 0,
+          "reduceRepetition": 0.5
+        },
+        "presence_penalty": {
+          "default": 0,
+          "diversifyTopics": 0.3
+        }
+      },
+      "uniqueFeatures": [
+        {
+          "name": "Function Calling",
+          "description": "외부 함수와 도구를 정의하여 모델이 자동으로 호출하는 기능",
+          "promptTip": "tools 파라미터에 JSON Schema로 함수를 정의하고 tool_choice로 호출 방식을 제어하세요."
+        },
+        {
+          "name": "JSON Mode",
+          "description": "항상 유효한 JSON을 출력하도록 강제하는 모드",
+          "promptTip": "response_format: { type: 'json_object' } 설정 시 프롬프트에도 JSON 출력을 명시해야 합니다."
+        },
+        {
+          "name": "Structured Outputs",
+          "description": "JSON Schema를 사용하여 출력 구조를 정확히 제어",
+          "promptTip": "response_format에 json_schema를 정의하면 스키마를 완벽히 따르는 출력을 보장합니다."
+        },
+        {
+          "name": "Vision (Image Input)",
+          "description": "이미지를 직접 입력하여 분석 및 추론",
+          "promptTip": "이미지와 함께 구체적인 분석 지시를 제공하세요. 'What do you see?'보다 'List all text visible in this image'가 더 효과적입니다."
+        },
+        {
+          "name": "Seed Parameter",
+          "description": "같은 seed 값으로 재현 가능한 출력 생성",
+          "promptTip": "동일한 결과 재현이 필요한 경우 seed 파라미터를 고정하세요."
+        }
+      ],
+      "antiPatterns": [
+        "모호한 지시 ('write something interesting')",
+        "과도하게 긴 시스템 프롬프트 (1000 토큰 초과)",
+        "JSON Mode 없이 JSON 출력 요청",
+        "필요하지 않은 높은 temperature 값"
+      ],
+      "recommendedTechniques": [
+        "few-shot",
+        "chain-of-thought",
+        "program-aided",
+        "react",
+        "rag"
+      ],
+      "costTier": "premium",
+      "rateLimit": {
+        "tokensPerMinute": 800000,
+        "requestsPerMinute": 5000
+      }
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "provider": "anthropic",
+      "slug": "claude-sonnet-4-6",
+      "description": "Anthropic의 균형잡힌 성능 모델. XML 태그 기반 구조화, 뛰어난 긴 컨텍스트 처리, 안전하고 정확한 응답에 특화되어 있다.",
+      "contextWindow": 200000,
+      "maxOutputTokens": 8192,
+      "strengths": [
+        "200K 토큰 긴 컨텍스트 처리",
+        "XML 태그 기반 구조화 프롬프팅",
+        "안전하고 일관된 응답",
+        "코드 생성 및 분석",
+        "긴 문서 요약 및 분석",
+        "세밀한 지시 준수",
+        "한국어 처리 품질"
+      ],
+      "weaknesses": [
+        "GPT-4o 대비 Function Calling 제한",
+        "이미지 입력 제한 (텍스트 위주)",
+        "멀티턴 대화에서 초반 컨텍스트 강조 필요"
+      ],
+      "bestPractices": [
+        {
+          "title": "XML 태그 구조 활용",
+          "description": "Claude는 XML 태그를 사용한 구조화된 프롬프트에 매우 잘 반응합니다. 섹션을 명확히 구분하세요.",
+          "example": "<task>데이터 분석</task>\n<data>{{input}}</data>\n<format>JSON</format>\n<constraints>한국어로 응답</constraints>"
+        },
+        {
+          "title": "Constitutional AI 활용",
+          "description": "Claude의 안전성 원칙을 활용하여 윤리적이고 도움이 되는 응답을 유도하세요.",
+          "example": "Please analyze this situation and provide advice that is helpful, harmless, and honest."
+        },
+        {
+          "title": "긴 컨텍스트 최적화",
+          "description": "중요한 정보는 프롬프트 시작과 끝에 배치하세요. Claude는 긴 문서에서도 이 부분을 가장 잘 기억합니다.",
+          "example": "Place key instructions at the top, then the full document, then repeat critical constraints at the bottom."
+        },
+        {
+          "title": "역할 정의 시 성격 부여",
+          "description": "단순 역할보다 성격과 가치관을 포함한 풍부한 페르소나를 정의하면 더 일관된 응답을 얻습니다.",
+          "example": "You are a meticulous code reviewer who values clarity and maintainability over cleverness. You always explain WHY, not just WHAT to change."
+        },
+        {
+          "title": "단계적 사고 유도",
+          "description": "<thinking> 태그를 활용하여 Claude가 내부 추론을 명시적으로 표현하도록 유도하세요.",
+          "example": "Before answering, use <thinking> tags to work through the problem step by step."
+        }
+      ],
+      "optimalParameters": {
+        "temperature": {
+          "factual": 0.0,
+          "balanced": 0.5,
+          "creative": 1.0
+        },
+        "top_p": 1.0,
+        "top_k": {
+          "default": null,
+          "restrictive": 40
+        },
+        "maxTokens": {
+          "analysis": 2048,
+          "generation": 4096,
+          "longForm": 8192
+        }
+      },
+      "uniqueFeatures": [
+        {
+          "name": "XML Tag Structure",
+          "description": "XML 태그를 사용하여 프롬프트 구성요소를 명확히 구분",
+          "promptTip": "<task>, <context>, <examples>, <constraints>, <output_format> 태그를 활용하세요. Claude는 이 구조를 매우 잘 따릅니다."
+        },
+        {
+          "name": "Extended Thinking",
+          "description": "복잡한 문제에 대해 더 깊은 추론 과정을 수행하는 기능",
+          "promptTip": "thinking 파라미터를 활성화하면 Claude가 내부 추론 과정을 상세히 수행합니다."
+        },
+        {
+          "name": "Large Context Processing",
+          "description": "200K 토큰의 매우 긴 문서 처리 능력",
+          "promptTip": "긴 문서를 통째로 제공하고 구체적인 분석 질문을 하세요. 청크 분할 없이 전체 문서 컨텍스트를 활용할 수 있습니다."
+        },
+        {
+          "name": "System Prompt Adherence",
+          "description": "시스템 프롬프트의 지시를 높은 정확도로 따르는 능력",
+          "promptTip": "시스템 프롬프트에 핵심 제약사항과 출력 형식을 명확히 정의하면 매우 일관된 결과를 얻을 수 있습니다."
+        },
+        {
+          "name": "Artifacts Generation",
+          "description": "코드, 문서, 다이어그램 등의 완성된 아티팩트 생성",
+          "promptTip": "Create a complete, production-ready [artifact type]. Do not truncate or summarize."
+        }
+      ],
+      "antiPatterns": [
+        "지나치게 짧고 모호한 지시",
+        "XML 태그 없이 복잡한 구조 요청",
+        "100K 토큰 이상의 컨텍스트에서 중간 정보에만 의존",
+        "역할극으로 안전성 우회 시도 (Claude가 거부함)"
+      ],
+      "recommendedTechniques": [
+        "chain-of-thought",
+        "meta-prompting",
+        "prompt-chaining",
+        "rag",
+        "reflexion"
+      ],
+      "costTier": "standard",
+      "rateLimit": {
+        "tokensPerMinute": 400000,
+        "requestsPerMinute": 4000
+      }
+    },
+    {
+      "id": "gemini-2-0-flash",
+      "name": "Gemini 2.0 Flash",
+      "provider": "google",
+      "slug": "gemini-2-0-flash",
+      "description": "Google의 고속 멀티모달 모델. 빠른 응답 속도와 비용 효율성, 강력한 멀티모달(텍스트, 이미지, 오디오, 비디오) 처리가 특징.",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 8192,
+      "strengths": [
+        "매우 빠른 응답 속도",
+        "1M 토큰 초대형 컨텍스트 윈도우",
+        "멀티모달 (이미지, 오디오, 비디오 입력)",
+        "비용 효율성",
+        "Google Search 연동",
+        "코드 실행 (Code Execution)",
+        "다국어 처리"
+      ],
+      "weaknesses": [
+        "복잡한 추론에서 GPT-4o/Claude 대비 정확도",
+        "긴 출력 일관성",
+        "세밀한 지시 준수 정확도"
+      ],
+      "bestPractices": [
+        {
+          "title": "멀티모달 입력 최대 활용",
+          "description": "텍스트만 사용하지 말고 이미지, 오디오, 비디오를 함께 활용하여 Gemini의 강점을 극대화하세요.",
+          "example": "이미지와 함께: '이 다이어그램을 분석하고 개선점을 제안해주세요.' 영상과 함께: '이 강의 영상의 핵심 포인트를 추출하세요.'"
+        },
+        {
+          "title": "명확하고 직접적인 지시",
+          "description": "Gemini는 간결하고 직접적인 지시에 잘 반응합니다. 불필요한 메타 지시를 줄이세요.",
+          "example": "Summarize this text in 3 bullet points. (메타 설명 없이 직접 지시)"
+        },
+        {
+          "title": "Grounding 활용",
+          "description": "Google Search Grounding을 활성화하여 최신 정보가 포함된 응답을 받으세요.",
+          "example": "tools에 googleSearch를 추가하면 최신 웹 정보를 기반으로 답변합니다."
+        },
+        {
+          "title": "대형 컨텍스트 활용",
+          "description": "1M 토큰의 초대형 컨텍스트를 활용하여 전체 코드베이스나 대규모 문서를 한번에 처리하세요.",
+          "example": "전체 레포지토리 코드를 컨텍스트로 제공하고 '이 코드베이스에서 보안 취약점을 찾아주세요'라고 요청하세요."
+        },
+        {
+          "title": "Code Execution 활용",
+          "description": "계산이나 데이터 처리가 필요한 경우 Code Execution 기능을 활성화하여 정확한 결과를 얻으세요.",
+          "example": "tools에 code_execution을 추가하면 Python 코드를 실제 실행하여 정확한 수치 결과를 제공합니다."
+        }
+      ],
+      "optimalParameters": {
+        "temperature": {
+          "factual": 0.1,
+          "balanced": 0.7,
+          "creative": 1.0
+        },
+        "top_p": 0.95,
+        "top_k": {
+          "default": 40,
+          "diverse": 64
+        },
+        "maxOutputTokens": {
+          "short": 1024,
+          "medium": 4096,
+          "long": 8192
+        }
+      },
+      "uniqueFeatures": [
+        {
+          "name": "Multimodal Processing",
+          "description": "텍스트, 이미지, 오디오, 비디오, PDF를 단일 요청으로 처리",
+          "promptTip": "여러 미디어 타입을 조합하여 질문하세요. '이 영상과 이 문서를 비교하여...'와 같은 복합 분석이 가능합니다."
+        },
+        {
+          "name": "1M Token Context Window",
+          "description": "업계 최대 수준의 컨텍스트 윈도우",
+          "promptTip": "대규모 코드베이스, 긴 연구 논문, 전체 책 분량의 텍스트를 한번에 처리할 수 있습니다."
+        },
+        {
+          "name": "Google Search Grounding",
+          "description": "실시간 Google 검색 결과를 기반으로 최신 정보 제공",
+          "promptTip": "tools 파라미터에 { googleSearch: {} }를 추가하면 실시간 웹 검색 결과를 기반으로 답변합니다."
+        },
+        {
+          "name": "Code Execution",
+          "description": "Python 코드를 실제로 실행하여 정확한 계산 결과 제공",
+          "promptTip": "수치 계산, 데이터 분석, 시각화가 필요한 경우 code_execution 도구를 활성화하세요."
+        },
+        {
+          "name": "Thinking Mode",
+          "description": "복잡한 추론을 위한 내부 사고 과정 활성화",
+          "promptTip": "thinkingConfig.thinkingBudget을 설정하여 모델의 추론 깊이를 조절하세요."
+        }
+      ],
+      "antiPatterns": [
+        "단순 작업에 과도한 프롬프트 복잡성",
+        "멀티모달 기능 무시하고 텍스트만 사용",
+        "긴 추론 체인이 필요한 복잡한 수학 문제 (Code Execution 사용 권장)",
+        "지나치게 낮은 temperature로 창의성 제한"
+      ],
+      "recommendedTechniques": [
+        "zero-shot",
+        "few-shot",
+        "multimodal-cot",
+        "rag",
+        "program-aided"
+      ],
+      "costTier": "budget",
+      "rateLimit": {
+        "tokensPerMinute": 1000000,
+        "requestsPerMinute": 15
+      }
+    }
+  ],
+  "comparisonMatrix": {
+    "reasoning": {
+      "gpt-4o": 9,
+      "claude-sonnet-4-6": 9,
+      "gemini-2-0-flash": 8
+    },
+    "codeGeneration": {
+      "gpt-4o": 9,
+      "claude-sonnet-4-6": 9,
+      "gemini-2-0-flash": 8
+    },
+    "multimodal": {
+      "gpt-4o": 9,
+      "claude-sonnet-4-6": 7,
+      "gemini-2-0-flash": 10
+    },
+    "contextLength": {
+      "gpt-4o": 7,
+      "claude-sonnet-4-6": 9,
+      "gemini-2-0-flash": 10
+    },
+    "speed": {
+      "gpt-4o": 8,
+      "claude-sonnet-4-6": 7,
+      "gemini-2-0-flash": 10
+    },
+    "costEfficiency": {
+      "gpt-4o": 6,
+      "claude-sonnet-4-6": 7,
+      "gemini-2-0-flash": 9
+    },
+    "instructionFollowing": {
+      "gpt-4o": 9,
+      "claude-sonnet-4-6": 10,
+      "gemini-2-0-flash": 8
+    },
+    "creativity": {
+      "gpt-4o": 8,
+      "claude-sonnet-4-6": 9,
+      "gemini-2-0-flash": 8
+    },
+    "korean": {
+      "gpt-4o": 8,
+      "claude-sonnet-4-6": 9,
+      "gemini-2-0-flash": 8
+    }
+  },
+  "useCaseRecommendations": [
+    {
+      "useCase": "코드 생성 및 리뷰",
+      "recommended": "claude-sonnet-4-6",
+      "alternatives": ["gpt-4o"],
+      "reason": "세밀한 지시 준수와 긴 코드 컨텍스트 처리에 강점"
+    },
+    {
+      "useCase": "이미지/멀티미디어 분석",
+      "recommended": "gemini-2-0-flash",
+      "alternatives": ["gpt-4o"],
+      "reason": "비디오, 오디오 포함 멀티모달 처리 능력"
+    },
+    {
+      "useCase": "API 통합 및 도구 사용",
+      "recommended": "gpt-4o",
+      "alternatives": ["claude-sonnet-4-6"],
+      "reason": "Function Calling과 Structured Outputs의 성숙한 생태계"
+    },
+    {
+      "useCase": "긴 문서 분석",
+      "recommended": "gemini-2-0-flash",
+      "alternatives": ["claude-sonnet-4-6"],
+      "reason": "1M 토큰 컨텍스트 윈도우"
+    },
+    {
+      "useCase": "빠른 프로토타이핑",
+      "recommended": "gemini-2-0-flash",
+      "alternatives": ["gpt-4o"],
+      "reason": "빠른 응답 속도와 낮은 비용"
+    },
+    {
+      "useCase": "복잡한 추론 및 분석",
+      "recommended": "claude-sonnet-4-6",
+      "alternatives": ["gpt-4o"],
+      "reason": "Extended Thinking과 높은 추론 정확도"
+    }
+  ]
+}
